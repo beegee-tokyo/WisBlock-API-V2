@@ -64,6 +64,7 @@ bool g_ble_uart_is_connected = false;
 
 Ticker advertising_timer;
 Ticker blue_led_timer;
+/** Advertising time limit in seconds, 0 = no limit */
 uint16_t _timeout;
 
 void toggle_blue_led(void)
@@ -104,7 +105,11 @@ class MyServerCallbacks : public BLEServerCallbacks
 		API_LOG("BLE", "BLE client disconnected");
 		g_ble_uart_is_connected = false;
 		ble_advertising->start();
-		advertising_timer.once(_timeout, stop_ble_adv);
+		// Same time limit as before the connection. Without one, once(0) would stop advertising at once
+		if (_timeout != 0)
+		{
+			advertising_timer.once(_timeout, stop_ble_adv);
+		}
 		blue_led_timer.attach(1, toggle_blue_led);
 #ifndef _CUSTOM_BOARD_
 		digitalWrite(LED_BLUE, LOW);
@@ -494,12 +499,14 @@ void start_ble_adv(void)
 	blue_led_timer.attach(1, toggle_blue_led);
 	if (g_lorawan_settings.auto_join)
 	{
-		advertising_timer.once(60, stop_ble_adv);
-		ble_advertising->start(60);
+		_timeout = 60;
+		advertising_timer.once(_timeout, stop_ble_adv);
+		ble_advertising->start(_timeout);
 	}
 	else
 	{
-		ble_advertising->start(0);
+		_timeout = 0;
+		ble_advertising->start(_timeout);
 	}
 	g_ble_is_on = true;
 }
