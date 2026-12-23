@@ -131,7 +131,8 @@ class UartCallBackHandler : public BLECharacteristicCallbacks
 	 */
 	void onWrite(BLECharacteristic *ble_characteristic)
 	{
-		std::string rx_value = ble_characteristic->getValue();
+		// getValue() returns a std::string on Arduino-ESP32 2.x and a String on 3.x
+		std::string rx_value(ble_characteristic->getValue().c_str());
 
 		if (rx_value.length() > 0)
 		{
