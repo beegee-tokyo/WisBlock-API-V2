@@ -52,7 +52,7 @@ void wifi_event_cb(WiFiEvent_t event)
 	IPAddress localIP;
 	switch (event)
 	{
-	case SYSTEM_EVENT_STA_GOT_IP:
+	case ARDUINO_EVENT_WIFI_STA_GOT_IP:
 		g_conn_status_changed = true;
 
 		localIP = WiFi.localIP();
@@ -62,42 +62,42 @@ void wifi_event_cb(WiFiEvent_t event)
 				WiFi.RSSI());
 		g_wifi_connected = true;
 		break;
-	case SYSTEM_EVENT_STA_DISCONNECTED:
+	case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
 		g_conn_status_changed = true;
 		API_LOG("WiFi", "WiFi lost connection");
 		g_wifi_connected = false;
 		break;
-	case SYSTEM_EVENT_SCAN_DONE:
+	case ARDUINO_EVENT_WIFI_SCAN_DONE:
 		API_LOG("WiFi", "WiFi scan finished");
 		break;
-	case SYSTEM_EVENT_STA_CONNECTED:
+	case ARDUINO_EVENT_WIFI_STA_CONNECTED:
 		API_LOG("WiFi", "WiFi STA connected");
 		break;
-	case SYSTEM_EVENT_WIFI_READY:
+	case ARDUINO_EVENT_WIFI_READY:
 		API_LOG("WiFi", "WiFi interface ready");
 		break;
-	case SYSTEM_EVENT_STA_START:
+	case ARDUINO_EVENT_WIFI_STA_START:
 		API_LOG("WiFi", "WiFi client started");
 		break;
-	case SYSTEM_EVENT_STA_STOP:
+	case ARDUINO_EVENT_WIFI_STA_STOP:
 		API_LOG("WiFi", "WiFi clients stopped");
 		break;
-	case SYSTEM_EVENT_STA_AUTHMODE_CHANGE:
+	case ARDUINO_EVENT_WIFI_STA_AUTHMODE_CHANGE:
 		API_LOG("WiFi", "Authentication mode of access point has changed");
 		break;
-	case SYSTEM_EVENT_STA_LOST_IP:
+	case ARDUINO_EVENT_WIFI_STA_LOST_IP:
 		API_LOG("WiFi", "Lost IP address and IP address is reset to 0");
 		break;
-	case SYSTEM_EVENT_STA_WPS_ER_SUCCESS:
+	case ARDUINO_EVENT_WPS_ER_SUCCESS:
 		API_LOG("WiFi", "WiFi Protected Setup (WPS): succeeded in enrollee mode");
 		break;
-	case SYSTEM_EVENT_STA_WPS_ER_FAILED:
+	case ARDUINO_EVENT_WPS_ER_FAILED:
 		API_LOG("WiFi", "WiFi Protected Setup (WPS): failed in enrollee mode");
 		break;
-	case SYSTEM_EVENT_STA_WPS_ER_TIMEOUT:
+	case ARDUINO_EVENT_WPS_ER_TIMEOUT:
 		API_LOG("WiFi", "WiFi Protected Setup (WPS): timeout in enrollee mode");
 		break;
-	case SYSTEM_EVENT_STA_WPS_ER_PIN:
+	case ARDUINO_EVENT_WPS_ER_PIN:
 		API_LOG("WiFi", "WiFi Protected Setup (WPS): pin code in enrollee mode");
 		break;
 	default:
