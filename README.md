@@ -1228,6 +1228,11 @@ AT Command functions: Taylor Lee (taylor.lee@rakwireless.com)
 # Changelog
 [Code releases](CHANGELOG.md)
 
+- 2026-12-29 Fixes for BLE on ESP32 and flash system on nRF52840
+  - Fix BLE advertising after a disconnect on RAK3112 and RAK11200
+  - The library does not build for the RAK3112/RAK3312 on Arduino-ESP32 3.x. This PR fixes that and keeps 2.x working.
+  - Avoid conflict in case of multiple fash systeme libraries : internal + flash module for RAK4631/RAK4630
+
 - 2025-10-23 Add RAK3401/RAK3401
    - Add RAK3401/RAK3401 support for RAK13300 and RAK13302 LoRa transceiver modules
   # _IMPORTANT:_
