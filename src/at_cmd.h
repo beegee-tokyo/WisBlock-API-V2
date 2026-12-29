@@ -36,8 +36,7 @@ extern uint8_t g_last_fport;
 	{                                             \
 		char buff[255];                           \
 		int len = sprintf(buff, __VA_ARGS__);     \
-		std::string buff_s(buff);                 \
-		uart_tx_characteristic->setValue(buff_s); \
+		uart_tx_characteristic->setValue((uint8_t *)buff, (size_t)len); \
 		uart_tx_characteristic->notify();         \
 		delay(50);                                \
 	}
